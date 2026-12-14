@@ -216,7 +216,8 @@
   .azioni-contenuto[hidden] { display: none; }
   .azioni-contenuto .bottone { box-shadow: var(--ombra); }
   .bottone.approva { background: var(--s-azienda); color: #fff; }
-  .link-file { margin-top: 10px; background: var(--fondo); }
+  .file-contenuto { display: grid; gap: 8px; margin-bottom: 12px; }
+  .link-file { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
   .link-file svg { width: 18px; height: 18px; }
 
   /* Pannello Kroma */
@@ -1022,12 +1023,17 @@
     $('pannello').scrollTop = 0;
   }
 
-  function linkOppureTesto(etichetta, valore) {
-    if (!valore) return '';
-    if (/^https:\/\//.test(valore)) {
-      return '<a class="bottone largo link-file" href="' + esc(valore) + '" target="_blank" rel="noopener">' + icona('video') + esc(etichetta) + '</a>';
-    }
-    return '<p class="dettagli"><b>' + esc(etichetta) + ':</b> ' + esc(valore) + '</p>';
+  /* Pulsante per aprire il file collegato nel PED (video, carosello, immagine). */
+  function bottoneFile(nome, url, tipo) {
+    if (!url && !/^https:\/\//.test(nome || '')) return '';
+    url = url || nome;
+    var video = /\.(mp4|mov|m4v|webm)\b/i.test(nome || '');
+    var etichetta = tipo === 'immagine' ? 'Guarda l\'immagine' : (video ? 'Guarda il video' : 'Apri il file');
+    return '<a class="bottone primario largo link-file" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+      icona('video') + etichetta + '</a>';
+  }
+  function nomeFile(nome, url) {
+    return nome && !/^https:\/\//.test(nome) && !url ? '<p class="aiuto">File: ' + esc(nome) + '</p>' : '';
   }
 
   function disegnaSchedaContenuto(mostraModifiche) {
@@ -1046,11 +1052,14 @@
       c.formati.map(function (f) { return '<span class="etichetta">' + esc(f.tipo) + ' · ' + esc(maiuscola(f.canale.toLowerCase())) + '</span>'; }).join('') +
       (c.tema ? '<span class="etichetta">' + esc(c.tema) + '</span>' : '') + '</div>';
 
+    var file = bottoneFile(c.link, c.linkUrl, '') + bottoneFile(c.immagine, c.immagineUrl, 'immagine');
+    if (file) h += '<div class="file-contenuto">' + file + '</div>';
+
     if (c.copy) h += '<div class="blocco"><h4>Testo del post</h4><div class="copy">' + esc(c.copy) + '</div></div>';
     if (c.hashtag) h += '<div class="blocco"><h4>Hashtag e parole chiave</h4><div class="copy tenue">' + esc(c.hashtag) + '</div></div>';
-    if (c.note || c.link || c.immagine) {
-      h += '<div class="blocco"><h4>Dettagli</h4>' + (c.note ? '<div class="copy tenue">' + esc(c.note) + '</div>' : '') +
-        linkOppureTesto('Apri il video o il file', c.link) + linkOppureTesto('Apri l\'immagine', c.immagine) + '</div>';
+    var senzaLink = nomeFile(c.link, c.linkUrl) + nomeFile(c.immagine, c.immagineUrl);
+    if (c.note || senzaLink) {
+      h += '<div class="blocco"><h4>Note</h4>' + (c.note ? '<div class="copy tenue">' + esc(c.note) + '</div>' : '') + senzaLink + '</div>';
     }
 
     if (c.risposta) {
