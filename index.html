@@ -179,6 +179,66 @@
   .nota:focus { border-color: var(--kroma); }
   .dettagli { font-size: 13px; color: var(--tenue); padding: 4px 4px 0; word-break: break-word; }
 
+  /* Avvisi in Home (richiami di oggi, contenuti da approvare) */
+  .avviso-home { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin-top: 10px; padding: 14px; border: 0; border-radius: var(--raggio); background: var(--s-richiamare-bg); color: var(--inchiostro); }
+  .avviso-home.contenuti { background: var(--kroma-chiaro); }
+  .avviso-home > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+  .avviso-home strong { font-family: var(--titoli); font-size: 15px; }
+  .avviso-home span span { font-size: 13px; color: var(--tenue); }
+  .avviso-home-icona { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #fff; color: var(--s-richiamare); }
+  .avviso-home.contenuti .avviso-home-icona { color: var(--kroma); }
+  .avviso-home-icona svg { width: 20px; height: 20px; }
+
+  /* Richiamo */
+  .lead-richiamo { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--s-richiamare); }
+  .lead-richiamo svg { width: 13px; height: 13px; }
+  .lead-richiamo.urgente { color: #C0392B; }
+  .blocco.evidenziato { box-shadow: 0 0 0 2px var(--s-richiamare-bg), var(--ombra); }
+  .scelta-data { position: relative; overflow: hidden; cursor: pointer; }
+  .scelta-data input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .rimuovi { display: block; margin: 10px auto 0; font-size: 13px; }
+
+  /* Contenuti */
+  .intro { margin: 0 4px 4px; font-size: 14px; }
+  .conteggio { font-size: 13px; color: var(--tenue); font-weight: 500; margin-left: 4px; }
+  .post { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--superficie); border: 0; border-radius: var(--raggio); padding: 12px 14px; box-shadow: var(--ombra); }
+  .contenuto-data { flex: none; width: 46px; height: 50px; border-radius: 12px; background: var(--fondo); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--tenue); line-height: 1.1; }
+  .contenuto-data b { font-family: var(--titoli); font-size: 19px; color: var(--inchiostro); }
+  .contenuto-data.grande { width: 56px; height: 60px; background: var(--kroma-chiaro); color: var(--kroma); }
+  .contenuto-data.grande b { font-size: 22px; color: var(--kroma); }
+  .etichette { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .etichetta { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--superficie); color: var(--testo); border: 1px solid var(--linea); }
+  .copy { white-space: pre-wrap; font-size: 14.5px; line-height: 1.55; color: var(--inchiostro); word-break: break-word; }
+  .copy.tenue { color: var(--tenue); font-size: 13.5px; }
+  .blocco.risposta.ok { background: var(--s-azienda-bg); }
+  .blocco.risposta.modifiche { background: var(--s-richiamare-bg); }
+  .azioni-contenuto { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: sticky; bottom: 0; padding: 10px 0 4px; background: var(--fondo); }
+  .azioni-contenuto[hidden] { display: none; }
+  .azioni-contenuto .bottone { box-shadow: var(--ombra); }
+  .bottone.approva { background: var(--s-azienda); color: #fff; }
+  .link-file { margin-top: 10px; background: var(--fondo); }
+  .link-file svg { width: 18px; height: 18px; }
+
+  /* Pannello Kroma */
+  .cliente-scheda { background: var(--superficie); border-radius: var(--raggio); padding: 16px; box-shadow: var(--ombra); margin-bottom: 12px; }
+  .cliente-scheda.allarme { box-shadow: 0 0 0 2px #F5C6C0, var(--ombra); }
+  .nota-allarme { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: #FDECEA; color: #A93226; font-size: 13px; font-weight: 600; }
+  .riga-cifre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+  .riga-titolo { width: 100%; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--tenue); }
+  .cifra { display: inline-flex; align-items: baseline; gap: 4px; padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; }
+  .cifra b { font-family: var(--titoli); font-size: 15px; }
+  .cifra.nuovo { background: var(--s-nuovo-bg); color: var(--s-nuovo); }
+  .cifra.richiamare { background: var(--s-richiamare-bg); color: var(--s-richiamare); }
+  .cifra.appuntamento { background: var(--s-appuntamento-bg); color: var(--s-appuntamento); }
+  .cifra.azienda { background: var(--s-azienda-bg); color: var(--s-azienda); }
+  .cifra.chiuso { background: var(--s-chiuso-bg); color: var(--s-chiuso); }
+  .cifra.zero { opacity: .45; }
+  .attivita { display: flex; gap: 12px; background: var(--superficie); border-radius: var(--raggio); padding: 12px 14px; box-shadow: var(--ombra); }
+  .attivita-icona { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--s-nuovo-bg); color: var(--kroma); }
+  .attivita-icona.contenuto { background: var(--s-azienda-bg); color: var(--s-azienda); }
+  .attivita-icona svg { width: 18px; height: 18px; }
+  .attivita-testo { display: block; font-size: 13.5px; color: var(--testo); word-break: break-word; }
+
   /* Messaggi preimpostati */
   .messaggi { display: flex; flex-direction: column; gap: 8px; }
   .messaggio { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid var(--linea); border-radius: 12px; background: var(--superficie); }
@@ -264,6 +324,9 @@
     <main class="contenuto">
       <section id="vista-home" class="vista"></section>
       <section id="vista-lead" class="vista"></section>
+      <section id="vista-contenuti" class="vista"></section>
+      <section id="vista-pannello" class="vista"></section>
+      <section id="vista-attivita" class="vista"></section>
       <section id="vista-documenti" class="vista"></section>
       <section id="vista-contatti" class="vista"></section>
     </main>
@@ -300,6 +363,10 @@
     ricerca: '',
     vista: 'home',
     aperto: null,          // lead aperto nel pannello
+    apertoContenuto: null, // contenuto PED aperto nel pannello
+    haRichiamo: false,     // il foglio lead ha la colonna "Data richiamo"
+    contenuti: [],
+    agenzia: null,         // dati del pannello Kroma (solo accesso admin)
     ultimoAggiornamento: 0
   };
 
@@ -400,7 +467,32 @@
     return l.stato ? maiuscola(l.stato) : 'Nuovo';
   }
 
+  /* ---------------- Data di richiamo ---------------- */
+  function isoDi(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function oggiIso() { return isoDi(new Date()); }
+  function traGiorni(n) { var d = new Date(); d.setDate(d.getDate() + n); return isoDi(d); }
+  function richiamoIso(l) { var d = leggiData(l.richiamo); return d ? isoDi(d) : ''; }
+
+  var STATI_CHIUSI = ['appuntamento', 'in azienda', 'non interessato', 'non presentato'];
+  /** Lead da richiamare oggi (o con richiamo già scaduto) e ancora aperto. */
+  function daRichiamareOggi(l) {
+    var r = richiamoIso(l);
+    return !!r && r <= oggiIso() && STATI_CHIUSI.indexOf(String(l.stato || '').trim().toLowerCase()) < 0;
+  }
+  function richiamoTesto(l) {
+    var r = richiamoIso(l);
+    if (!r) return '';
+    var oggi = oggiIso();
+    if (r < oggi) return 'Richiamo scaduto (' + leggiData(r).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ')';
+    if (r === oggi) return 'Richiamare oggi';
+    if (r === traGiorni(1)) return 'Richiamare domani';
+    return 'Richiamare il ' + leggiData(r).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+
   var FILTRI = [
+    { id: 'oggi', nome: 'Richiami di oggi', test: daRichiamareOggi },
     { id: 'gestire', nome: 'Da gestire', test: function (l) { var g = gruppo(l); return g === 'nuovo' || g === 'richiamare'; } },
     { id: 'nuovo', nome: 'Nuovi', test: function (l) { return gruppo(l) === 'nuovo'; } },
     { id: 'richiamare', nome: 'Da richiamare', test: function (l) { return gruppo(l) === 'richiamare'; } },
@@ -490,7 +582,9 @@
       app.documenti = dati.documenti || [];
       app.contatti = dati.contatti || [];
       app.messaggi = dati.messaggi || [];
-      if (dati.lead) { app.lead = dati.lead.lead; app.opzioni = dati.lead.opzioni; }
+      if (dati.lead) { app.lead = dati.lead.lead; app.opzioni = dati.lead.opzioni; app.haRichiamo = !!dati.lead.haRichiamo; }
+      if (dati.contenuti) app.contenuti = dati.contenuti.contenuti || [];
+      if (dati.pannello) app.agenzia = dati.pannello;
       app.ultimoAggiornamento = Date.now();
       costruisciApp();
       mostra('schermata-app');
@@ -518,20 +612,26 @@
 
   function costruisciApp() {
     $('nome-cliente').textContent = app.cliente.nome;
-    var voci = [['home', 'Home']];
-    if (haModulo('lead')) voci.push(['lead', 'Lead']);
-    if (haModulo('documenti')) voci.push(['documenti', 'Documenti']);
-    if (haModulo('contatti')) voci.push(['contatti', 'Contatti']);
+    var voci;
+    if (haModulo('admin')) {
+      voci = [['pannello', 'Clienti', 'lead'], ['attivita', 'Attività', 'aggiorna']];
+    } else {
+      voci = [['home', 'Home', 'home']];
+      if (haModulo('lead')) voci.push(['lead', 'Lead', 'lead']);
+      if (haModulo('approvazioni')) voci.push(['contenuti', 'Contenuti', 'calendario']);
+      if (haModulo('documenti')) voci.push(['documenti', 'Documenti', 'documenti']);
+      if (haModulo('contatti')) voci.push(['contatti', 'Contatti', 'contatti']);
+    }
     $('barra').innerHTML = voci.map(function (v) {
-      return '<button type="button" data-vista="' + v[0] + '">' + icona(v[0]) + '<span>' + v[1] + '</span>' +
-        (v[0] === 'lead' ? '<b class="pallino" id="pallino-lead" hidden></b>' : '') + '</button>';
+      return '<button type="button" data-vista="' + v[0] + '">' + icona(v[2]) + '<span>' + v[1] + '</span>' +
+        (v[0] === 'lead' || v[0] === 'contenuti' ? '<b class="pallino" id="pallino-' + v[0] + '" hidden></b>' : '') + '</button>';
     }).join('');
     $('barra').onclick = function (e) {
       var b = e.target.closest('button[data-vista]');
       if (b) vai(b.getAttribute('data-vista'));
     };
     disegnaTutto();
-    vai('home');
+    vai(haModulo('admin') ? 'pannello' : 'home');
   }
 
   function vai(vista, filtro) {
@@ -544,21 +644,28 @@
   }
 
   function disegnaTutto() {
+    if (haModulo('admin')) { disegnaPannello(); disegnaAttivita(); return; }
     disegnaHome();
     if (haModulo('lead')) disegnaLead();
+    if (haModulo('approvazioni')) disegnaContenuti();
     if (haModulo('documenti')) disegnaDocumenti();
     if (haModulo('contatti')) disegnaContatti();
     aggiornaPallino();
   }
 
   function conta(g) { return app.lead.filter(function (l) { return gruppo(l) === g; }).length; }
+  function contaRichiamiOggi() { return app.haRichiamo ? app.lead.filter(daRichiamareOggi).length : 0; }
+  function contaDaApprovare() { return app.contenuti.filter(function (c) { return !c.risposta; }).length; }
 
-  function aggiornaPallino() {
-    var p = $('pallino-lead');
+  function impostaPallino(id, n) {
+    var p = $(id);
     if (!p) return;
-    var n = conta('nuovo');
     p.hidden = n === 0;
     p.textContent = n > 99 ? '99+' : n;
+  }
+  function aggiornaPallino() {
+    impostaPallino('pallino-lead', conta('nuovo') + contaRichiamiOggi());
+    impostaPallino('pallino-contenuti', contaDaApprovare());
   }
 
   /* ---------------- Home ---------------- */
@@ -570,11 +677,29 @@
         '<p>' + (nuovi ? 'Chiamali e segna com\'è andata con un tocco.' : 'Ottimo lavoro! Ti avvisiamo qui quando ne arrivano altri.') + '</p>' +
         '<button class="bottone" type="button" data-vai="lead" data-filtro="' + (nuovi ? 'nuovo' : 'tutti') + '">' + (nuovi ? 'Inizia a chiamare' : 'Vedi tutti i lead') + '</button></div>';
 
+      var richiami = contaRichiamiOggi();
+      if (richiami) {
+        h += '<button class="avviso-home" type="button" data-vai="lead" data-filtro="oggi">' +
+          '<span class="avviso-home-icona">' + icona('telefono') + '</span>' +
+          '<span><strong>' + richiami + (richiami === 1 ? ' persona da richiamare oggi' : ' persone da richiamare oggi') + '</strong>' +
+          '<span>Tocca per vedere chi</span></span>' + icona('freccia', ' class="freccia" width="18" height="18"') + '</button>';
+      }
+
       h += '<div class="titolo-sezione"><h2>I tuoi lead</h2></div><div class="griglia-numeri">' +
         numero('nuovo', 'Nuovi', 'var(--s-nuovo)') +
-        numero('richiamare', 'Da richiamare', 'var(--s-richiamare)') +
+        (app.haRichiamo ? numeroValore('oggi', richiami, 'Richiami di oggi', 'var(--s-richiamare)')
+                        : numero('richiamare', 'Da richiamare', 'var(--s-richiamare)')) +
         numero('appuntamento', 'Appuntamenti', 'var(--s-appuntamento)') +
         numero('azienda', 'In azienda', 'var(--s-azienda)') + '</div>';
+    }
+    if (haModulo('approvazioni')) {
+      var daApprovare = contaDaApprovare();
+      if (daApprovare) {
+        h += '<button class="avviso-home contenuti" type="button" data-vai="contenuti">' +
+          '<span class="avviso-home-icona">' + icona('calendario') + '</span>' +
+          '<span><strong>' + daApprovare + (daApprovare === 1 ? ' contenuto da approvare' : ' contenuti da approvare') + '</strong>' +
+          '<span>Post e Reel preparati da Kroma</span></span>' + icona('freccia', ' class="freccia" width="18" height="18"') + '</button>';
+      }
     }
     if (haModulo('documenti') && app.documenti.length) {
       h += '<div class="titolo-sezione"><h2>Documenti</h2><button class="link-sezione" type="button" data-vai="documenti">Vedi tutti</button></div>';
@@ -583,8 +708,9 @@
     h += '<p class="piede">Kroma Studio · Area clienti<br><button type="button" id="esci">Esci</button></p>';
     $('vista-home').innerHTML = h;
   }
-  function numero(g, nome, colore) {
-    return '<button class="numero" type="button" data-vai="lead" data-filtro="' + g + '"><strong>' + conta(g) + '</strong>' +
+  function numero(g, nome, colore) { return numeroValore(g, conta(g), nome, colore); }
+  function numeroValore(filtro, valore, nome, colore) {
+    return '<button class="numero" type="button" data-vai="lead" data-filtro="' + filtro + '"><strong>' + valore + '</strong>' +
       '<span><i class="tacca" style="background:' + colore + '"></i>' + nome + '</span></button>';
   }
 
@@ -615,7 +741,8 @@
       if (!testo) return true;
       return (l.nome + ' ' + l.telefono + ' ' + l.email + ' ' + l.veicolo).toLowerCase().indexOf(testo) >= 0;
     });
-    $('filtri').innerHTML = FILTRI.map(function (f) {
+    var filtriVisibili = FILTRI.filter(function (f) { return f.id !== 'oggi' || app.haRichiamo; });
+    $('filtri').innerHTML = filtriVisibili.map(function (f) {
       var n = cercati.filter(f.test).length;
       return '<button type="button" class="filtro' + (f.id === app.filtro ? ' attivo' : '') + '" data-filtro="' + f.id + '">' + f.nome + '<em>' + n + '</em></button>';
     }).join('');
@@ -626,14 +753,16 @@
       return '<button type="button" class="lead" data-riga="' + l.riga + '">' +
         '<span class="avatar">' + esc(iniziali(l.nome)) + '</span>' +
         '<span class="lead-testo"><span class="lead-nome">' + esc(l.nome || l.telefono) + '</span>' +
-        '<span class="lead-info">' + esc(dataRelativa(l.data)) + (l.veicolo ? ' · ' + esc(l.veicolo) : '') + '</span></span>' +
+        '<span class="lead-info">' + esc(dataRelativa(l.data)) + (l.veicolo ? ' · ' + esc(l.veicolo) : '') + '</span>' +
+        (app.haRichiamo && richiamoTesto(l) ? '<span class="lead-richiamo' + (daRichiamareOggi(l) ? ' urgente' : '') + '">' + icona('telefono') + esc(richiamoTesto(l)) + '</span>' : '') +
+        '</span>' +
         '<span class="stato ' + g + '">' + esc(etichettaStato(l)) + '</span></button>';
     }).join('') : '<div class="vuoto"><strong>Nessun lead qui</strong>' + (testo ? 'Prova a cercare in un altro modo.' : 'Quando ce ne saranno, li troverai in questa lista.') + '</div>';
   }
 
   function aggiornaLead(manuale) {
     return server('caricaLead').then(function (r) {
-      app.lead = r.lead; app.opzioni = r.opzioni;
+      app.lead = r.lead; app.opzioni = r.opzioni; app.haRichiamo = !!r.haRichiamo;
       app.ultimoAggiornamento = Date.now();
       disegnaTutto();
       if (app.vista === 'lead') disegnaLista();
@@ -646,6 +775,7 @@
 
   function apriScheda(riga) {
     app.aperto = riga;
+    app.apertoContenuto = null;
     disegnaScheda();
     $('velo').classList.add('aperto');
     $('pannello').classList.add('aperto');
@@ -653,6 +783,7 @@
   }
   function chiudiScheda() {
     app.aperto = null;
+    app.apertoContenuto = null;
     $('velo').classList.remove('aperto');
     $('pannello').classList.remove('aperto');
   }
@@ -703,6 +834,30 @@
       }).join('') + '</div></div>';
   }
 
+  /* Quando richiamare: compare se il lead è da richiamare/interessato o ha già una data. */
+  function bloccoRichiamo(l) {
+    if (!app.haRichiamo) return '';
+    var g = gruppo(l);
+    var attuale = richiamoIso(l);
+    if (!attuale && g !== 'richiamare' && g !== 'interessato') return '';
+    var scelte = [['Oggi', 0], ['Domani', 1], ['Tra 3 giorni', 3], ['Tra 1 settimana', 7], ['Tra 1 mese', 30]];
+    var trovata = false;
+    var bottoni = scelte.map(function (s) {
+      var v = traGiorni(s[1]);
+      var sel = v === attuale;
+      if (sel) trovata = true;
+      return '<button type="button" class="scelta' + (sel ? ' selezionata' : '') + '" data-campo="richiamo" data-valore="' + v + '">' + s[0] + '</button>';
+    }).join('');
+    return '<div class="blocco' + (attuale ? '' : ' evidenziato') + '"><h4>Quando richiamare?</h4>' +
+      '<p class="aiuto">' + (attuale ? esc(richiamoTesto(l)) + '. Te lo ricordiamo in Home.' : 'Scegli il giorno: il giorno stesso lo trovi in Home.') + '</p>' +
+      '<div class="scelte tre">' + bottoni +
+      '<label class="scelta scelta-data' + (attuale && !trovata ? ' selezionata' : '') + '">' +
+      (attuale && !trovata ? esc(leggiData(attuale).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })) : 'Altra data') +
+      '<input type="date" id="campo-richiamo" min="' + oggiIso() + '" value="' + esc(attuale) + '"></label></div>' +
+      (attuale ? '<button type="button" class="link-sezione rimuovi" data-campo-vuoto="richiamo">Togli la data</button>' : '') +
+      '</div>';
+  }
+
   function disegnaScheda() {
     var l = trovaLead(app.aperto);
     if (!l) { chiudiScheda(); return; }
@@ -725,6 +880,8 @@
       '<div class="blocco"><h4>Com\'è andata?</h4><p class="aiuto">Tocca lo stato: viene salvato subito.</p>' +
       bottoniScelta('stato', statiSenzaDaChiamare, l.stato, 2) + '</div>' +
 
+      bloccoRichiamo(l) +
+
       '<div class="blocco"><h4>Ha risposto alla chiamata?</h4><p class="aiuto">Esito della telefonata.</p>' +
       bottoniScelta('esito', opz.esito || [], l.esito, 2) + '</div>' +
 
@@ -744,7 +901,7 @@
     var l = trovaLead(app.aperto);
     if (!l) return;
     if (campo !== 'note' && l[campo] === valore) return;
-    var prima = { stato: l.stato, esito: l.esito, whatsapp: l.whatsapp, note: l.note };
+    var prima = { stato: l.stato, esito: l.esito, whatsapp: l.whatsapp, note: l.note, richiamo: l.richiamo };
 
     // Aggiornamento immediato a schermo, poi conferma dal server.
     l[campo] = valore;
@@ -758,7 +915,7 @@
       if (app.aperto === aggiornato.riga) disegnaScheda();
       avviso('Salvato ✓');
     }).catch(function (e) {
-      l.stato = prima.stato; l.esito = prima.esito; l.whatsapp = prima.whatsapp; l.note = prima.note;
+      l.stato = prima.stato; l.esito = prima.esito; l.whatsapp = prima.whatsapp; l.note = prima.note; l.richiamo = prima.richiamo;
       if (app.aperto === l.riga) disegnaScheda();
       avviso(e.message, true);
       if (/cambiato/.test(e.message)) { chiudiScheda(); aggiornaLead(false); }
@@ -809,6 +966,218 @@
       }).join('');
   }
 
+  /* ---------------- Contenuti da approvare (PED) ---------------- */
+  function trovaContenuto(chiave) { return app.contenuti.filter(function (c) { return c.chiave === chiave; })[0]; }
+
+  function statoContenuto(c) {
+    if (!c.risposta) return { classe: 'nuovo', testo: 'Da approvare' };
+    if (c.risposta.esito === 'Approvato') return { classe: 'azienda', testo: 'Approvato' };
+    return { classe: 'richiamare', testo: 'Modifiche chieste' };
+  }
+
+  function formatiTesto(c) {
+    var tipi = {}, ordine = [];
+    c.formati.forEach(function (f) {
+      if (!tipi[f.tipo]) { tipi[f.tipo] = []; ordine.push(f.tipo); }
+      if (f.canale.toLowerCase() !== f.tipo.toLowerCase()) tipi[f.tipo].push(maiuscola(f.canale.toLowerCase()));
+    });
+    return ordine.map(function (t) { return tipi[t].length ? t + ' · ' + tipi[t].join(', ') : t; }).join(' — ');
+  }
+
+  function rigaContenuto(c) {
+    var d = leggiData(c.data);
+    var st = statoContenuto(c);
+    return '<button type="button" class="post" data-contenuto="' + esc(c.chiave) + '">' +
+      '<span class="contenuto-data"><b>' + (d ? d.getDate() : '') + '</b>' + (d ? esc(d.toLocaleDateString('it-IT', { month: 'short' })) : '') + '</span>' +
+      '<span class="lead-testo"><span class="lead-nome">' + esc(c.descrizione || c.tema || 'Contenuto') + '</span>' +
+      '<span class="lead-info">' + (d ? esc(maiuscola(d.toLocaleDateString('it-IT', { weekday: 'long' }))) : '') + (c.ora ? ' · ' + esc(c.ora) : '') +
+      (c.formati.length ? ' · ' + esc(formatiTesto(c)) : '') + '</span></span>' +
+      '<span class="stato ' + st.classe + '">' + st.testo + '</span></button>';
+  }
+
+  function disegnaContenuti() {
+    var gruppi = [
+      ['Da approvare', app.contenuti.filter(function (c) { return !c.risposta; })],
+      ['Modifiche richieste', app.contenuti.filter(function (c) { return c.risposta && c.risposta.esito !== 'Approvato'; })],
+      ['Approvati', app.contenuti.filter(function (c) { return c.risposta && c.risposta.esito === 'Approvato'; })]
+    ];
+    var h = '<div class="titolo-sezione" style="margin-top:8px"><h2>Contenuti</h2><button class="link-sezione" type="button" id="aggiorna-contenuti">Aggiorna</button></div>' +
+      '<p class="testo-tenue intro">I post e i Reel che abbiamo preparato per te. Aprili, leggi il testo e approvali con un tocco.</p>';
+    if (!app.contenuti.length) {
+      h += '<div class="vuoto"><strong>Niente da vedere per ora</strong>Quando prepariamo nuovi contenuti li trovi qui.</div>';
+    }
+    gruppi.forEach(function (g) {
+      if (!g[1].length) return;
+      h += '<div class="titolo-sezione"><h2>' + g[0] + ' <span class="conteggio">' + g[1].length + '</span></h2></div><div class="lista">' + g[1].map(rigaContenuto).join('') + '</div>';
+    });
+    $('vista-contenuti').innerHTML = h;
+  }
+
+  function apriContenuto(chiave) {
+    app.aperto = null;
+    app.apertoContenuto = chiave;
+    disegnaSchedaContenuto();
+    $('velo').classList.add('aperto');
+    $('pannello').classList.add('aperto');
+    $('pannello').scrollTop = 0;
+  }
+
+  function linkOppureTesto(etichetta, valore) {
+    if (!valore) return '';
+    if (/^https:\/\//.test(valore)) {
+      return '<a class="bottone largo link-file" href="' + esc(valore) + '" target="_blank" rel="noopener">' + icona('video') + esc(etichetta) + '</a>';
+    }
+    return '<p class="dettagli"><b>' + esc(etichetta) + ':</b> ' + esc(valore) + '</p>';
+  }
+
+  function disegnaSchedaContenuto(mostraModifiche) {
+    var c = trovaContenuto(app.apertoContenuto);
+    if (!c) { chiudiScheda(); return; }
+    var d = leggiData(c.data);
+    var st = statoContenuto(c);
+    var approvato = c.risposta && c.risposta.esito === 'Approvato';
+    var h = '<div class="maniglia"></div>' +
+      '<div class="scheda-testa"><span class="contenuto-data grande"><b>' + (d ? d.getDate() : '') + '</b>' + (d ? esc(d.toLocaleDateString('it-IT', { month: 'short' })) : '') + '</span>' +
+      '<div><h3 id="pannello-titolo">' + esc(c.descrizione || c.tema || 'Contenuto') + '</h3><p>' +
+      (d ? esc(maiuscola(d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))) : esc(c.data)) + (c.ora ? ' · ore ' + esc(c.ora) : '') + '</p></div>' +
+      '<button class="chiudi" type="button" data-chiudi aria-label="Chiudi">' + icona('chiudi', ' width="18" height="18"') + '</button></div>';
+
+    h += '<div class="etichette"><span class="stato ' + st.classe + '">' + st.testo + '</span>' +
+      c.formati.map(function (f) { return '<span class="etichetta">' + esc(f.tipo) + ' · ' + esc(maiuscola(f.canale.toLowerCase())) + '</span>'; }).join('') +
+      (c.tema ? '<span class="etichetta">' + esc(c.tema) + '</span>' : '') + '</div>';
+
+    if (c.copy) h += '<div class="blocco"><h4>Testo del post</h4><div class="copy">' + esc(c.copy) + '</div></div>';
+    if (c.hashtag) h += '<div class="blocco"><h4>Hashtag e parole chiave</h4><div class="copy tenue">' + esc(c.hashtag) + '</div></div>';
+    if (c.note || c.link || c.immagine) {
+      h += '<div class="blocco"><h4>Dettagli</h4>' + (c.note ? '<div class="copy tenue">' + esc(c.note) + '</div>' : '') +
+        linkOppureTesto('Apri il video o il file', c.link) + linkOppureTesto('Apri l\'immagine', c.immagine) + '</div>';
+    }
+
+    if (c.risposta) {
+      h += '<div class="blocco risposta ' + (approvato ? 'ok' : 'modifiche') + '"><h4>' + (approvato ? 'Hai approvato questo contenuto' : 'Hai chiesto delle modifiche') + '</h4>' +
+        '<p class="aiuto">' + esc(tempoFa(c.risposta.quando)) + '</p>' + (c.risposta.commento ? '<div class="copy">' + esc(c.risposta.commento) + '</div>' : '') + '</div>';
+    }
+
+    if (!approvato || mostraModifiche) {
+      h += '<div class="blocco" id="blocco-modifiche"' + (mostraModifiche ? '' : ' hidden') + '><h4>Cosa vuoi cambiare?</h4>' +
+        '<p class="aiuto">Scrivi pure come parleresti a noi: "cambierei la prima frase", "metterei il prezzo"...</p>' +
+        '<textarea class="nota" id="campo-commento" maxlength="2000"></textarea>' +
+        '<button class="bottone primario largo" type="button" data-rispondi="Modifiche richieste">Invia la richiesta</button></div>';
+    }
+    if (!approvato) {
+      h += '<div class="azioni-contenuto" id="azioni-contenuto">' +
+        '<button class="bottone largo approva" type="button" data-rispondi="Approvato">✓ Approva</button>' +
+        '<button class="bottone largo" type="button" id="apri-modifiche">Chiedi modifiche</button></div>';
+    } else if (!mostraModifiche) {
+      h += '<button class="link-sezione rimuovi" type="button" id="ripensamento">Vuoi cambiare qualcosa? Chiedi modifiche</button>';
+    }
+    $('pannello').innerHTML = h;
+  }
+
+  function rispondi(esito, bottone) {
+    var c = trovaContenuto(app.apertoContenuto);
+    if (!c) return;
+    var commento = $('campo-commento') ? $('campo-commento').value.trim() : '';
+    if (esito === 'Modifiche richieste' && !commento) { avviso('Scrivi cosa vuoi cambiare', true); $('campo-commento').focus(); return; }
+    if (bottone) { bottone.disabled = true; bottone.textContent = 'Invio...'; }
+    server('rispondiContenuto', c.chiave, esito, commento).then(function (agg) {
+      var i = app.contenuti.indexOf(c);
+      if (i >= 0) app.contenuti[i] = agg;
+      disegnaContenuti(); disegnaHome(); aggiornaPallino();
+      disegnaSchedaContenuto();
+      avviso(esito === 'Approvato' ? 'Approvato ✓ Grazie!' : 'Richiesta inviata a Kroma ✓');
+    }).catch(function (e) {
+      if (bottone) { bottone.disabled = false; bottone.textContent = esito === 'Approvato' ? '✓ Approva' : 'Invia la richiesta'; }
+      avviso(e.message, true);
+      if (/modificato/.test(e.message)) { chiudiScheda(); aggiornaContenuti(false); }
+    });
+  }
+
+  function aggiornaContenuti(manuale) {
+    return server('caricaContenuti').then(function (r) {
+      app.contenuti = r.contenuti || [];
+      disegnaContenuti(); disegnaHome(); aggiornaPallino();
+      if (manuale) avviso('Lista aggiornata');
+    }).catch(function (e) { if (manuale) avviso(e.message, true); });
+  }
+
+  /* ---------------- Pannello Kroma (solo agenzia) ---------------- */
+  function tempoFa(iso) {
+    if (!iso) return 'mai';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var min = Math.round((Date.now() - d.getTime()) / 60000);
+    if (min < 2) return 'adesso';
+    if (min < 60) return min + ' minuti fa';
+    var ore = Math.round(min / 60);
+    if (ore < 24) return ore === 1 ? '1 ora fa' : ore + ' ore fa';
+    var giorni = Math.round(ore / 24);
+    if (giorni === 1) return 'ieri';
+    if (giorni < 30) return giorni + ' giorni fa';
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function giorniDa(iso) { return iso ? (Date.now() - new Date(iso).getTime()) / 86400000 : Infinity; }
+
+  function cifra(valore, nome, classe) {
+    return '<span class="cifra ' + (classe || '') + (valore ? '' : ' zero') + '"><b>' + valore + '</b>' + nome + '</span>';
+  }
+
+  function disegnaPannello() {
+    var dati = app.agenzia || { clienti: [] };
+    var h = '<div class="titolo-sezione" style="margin-top:8px"><h2>I tuoi clienti</h2><button class="link-sezione" type="button" id="aggiorna-pannello">Aggiorna</button></div>';
+    if (!dati.clienti.length) h += '<div class="vuoto"><strong>Nessun cliente</strong>Aggiungili nel foglio Gestione_Area_Clienti.</div>';
+    h += dati.clienti.map(function (c) {
+      var giorni = giorniDa(c.ultimoAccesso);
+      var allarme = c.attivo && giorni > 7;
+      var s = '<div class="cliente-scheda' + (allarme ? ' allarme' : '') + '">' +
+        '<div class="contatto-testa"><span class="avatar">' + esc(iniziali(c.nome)) + '</span>' +
+        '<div><div class="contatto-nome">' + esc(c.nome) + (c.attivo ? '' : ' <span class="stato chiuso">Disattivato</span>') + '</div>' +
+        '<div class="contatto-ruolo">Ultimo accesso all\'app: <b>' + esc(tempoFa(c.ultimoAccesso)) + '</b>' +
+        (c.ultimaModifica ? ' · ultima azione ' + esc(tempoFa(c.ultimaModifica)) : '') + '</div></div></div>';
+      if (allarme) s += '<p class="nota-allarme">' + (c.ultimoAccesso ? 'Non apre l\'app da ' + Math.floor(giorni) + ' giorni.' : 'Non ha ancora mai aperto l\'app.') + ' Forse vale una telefonata.</p>';
+      if (c.errore) s += '<p class="nota-allarme">Errore nel leggere i dati: ' + esc(c.errore) + '</p>';
+      if (c.lead) {
+        s += '<div class="riga-cifre"><span class="riga-titolo">Lead</span>' +
+          cifra(c.lead.nuovi, 'nuovi', 'nuovo') + cifra(c.lead.richiamiOggi, 'richiami oggi', 'richiamare') +
+          cifra(c.lead.appuntamenti, 'appuntam.', 'appuntamento') + cifra(c.lead.inAzienda, 'in azienda', 'azienda') +
+          cifra(c.lead.nonGestiti, 'vecchi non gestiti', 'chiuso') + '</div>';
+      }
+      if (c.contenuti) {
+        s += '<div class="riga-cifre"><span class="riga-titolo">Contenuti</span>' +
+          cifra(c.contenuti.daApprovare, 'da approvare', 'nuovo') + cifra(c.contenuti.modifiche, 'modifiche chieste', 'richiamare') +
+          cifra(c.contenuti.approvati, 'approvati', 'azienda') + '</div>';
+      }
+      s += '<div class="contatto-azioni">' +
+        (c.linkFoglioLead ? '<a href="' + esc(c.linkFoglioLead) + '" target="_blank" rel="noopener">' + icona('lead') + 'Foglio lead</a>' : '') +
+        (c.linkPed ? '<a href="' + esc(c.linkPed) + '" target="_blank" rel="noopener">' + icona('calendario') + 'PED</a>' : '') + '</div></div>';
+      return s;
+    }).join('');
+    h += '<p class="piede">Kroma Studio · Pannello agenzia<br><button type="button" id="esci">Esci</button></p>';
+    $('vista-pannello').innerHTML = h;
+  }
+
+  function disegnaAttivita() {
+    var dati = app.agenzia || { attivita: [], clienti: [] };
+    var nomi = {};
+    dati.clienti.forEach(function (c) { nomi[c.id] = c.nome; });
+    var h = '<div class="titolo-sezione" style="margin-top:8px"><h2>Ultime attività</h2></div>' +
+      '<p class="testo-tenue intro">Cosa hanno fatto i clienti nell\'app: lead aggiornati e contenuti approvati.</p>';
+    if (!dati.attivita.length) h += '<div class="vuoto"><strong>Ancora niente</strong>Qui compariranno le azioni dei clienti.</div>';
+    h += '<div class="lista">' + dati.attivita.map(function (a) {
+      return '<div class="attivita"><span class="attivita-icona ' + a.tipo + '">' + icona(a.tipo === 'lead' ? 'lead' : 'calendario') + '</span>' +
+        '<span class="lead-testo"><span class="lead-nome">' + esc(nomi[a.cliente] || a.cliente) + '</span>' +
+        '<span class="attivita-testo">' + esc(a.testo) + '</span><span class="lead-info">' + esc(tempoFa(a.quando)) + '</span></span></div>';
+    }).join('') + '</div>';
+    $('vista-attivita').innerHTML = h;
+  }
+
+  function aggiornaPannello(manuale) {
+    return server('caricaPannello').then(function (r) {
+      app.agenzia = r; disegnaPannello(); disegnaAttivita();
+      if (manuale) avviso('Aggiornato');
+    }).catch(function (e) { if (manuale) avviso(e.message, true); });
+  }
+
   /* ---------------- Eventi ---------------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -821,7 +1190,26 @@
     var lead = t.closest('.lead');
     if (lead) { apriScheda(Number(lead.getAttribute('data-riga'))); return; }
 
-    var scelta = t.closest('.scelta');
+    var cont = t.closest('[data-contenuto]');
+    if (cont) { apriContenuto(cont.getAttribute('data-contenuto')); return; }
+
+    var risp = t.closest('[data-rispondi]');
+    if (risp) { rispondi(risp.getAttribute('data-rispondi'), risp); return; }
+
+    if (t.closest('#apri-modifiche')) {
+      $('blocco-modifiche').hidden = false;
+      $('azioni-contenuto').hidden = true;
+      $('campo-commento').focus();
+      return;
+    }
+    if (t.closest('#ripensamento')) { disegnaSchedaContenuto(true); $('campo-commento').focus(); return; }
+    if (t.closest('#aggiorna-contenuti')) { aggiornaContenuti(true); return; }
+    if (t.closest('#aggiorna-pannello')) { aggiornaPannello(true); return; }
+
+    var vuoto = t.closest('[data-campo-vuoto]');
+    if (vuoto) { salva(vuoto.getAttribute('data-campo-vuoto'), ''); return; }
+
+    var scelta = t.closest('.scelta[data-campo]');
     if (scelta) { salva(scelta.getAttribute('data-campo'), scelta.getAttribute('data-valore'), scelta); return; }
 
     var msg = t.closest('[data-messaggio]');
@@ -838,13 +1226,20 @@
     if (t.closest('#esci')) { dimenticaPin(); app.pin = ''; $('campo-pin').value = ''; $('accesso-errore').textContent = ''; mostra('schermata-accesso'); }
   });
 
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && app.aperto) chiudiScheda(); });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'campo-richiamo' && e.target.value) salva('richiamo', e.target.value);
+  });
 
-  // Quando Mattia torna sull'app (es. dopo una telefonata), ricarichiamo i lead se è passato più di un minuto.
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (app.aperto || app.apertoContenuto)) chiudiScheda(); });
+
+  // Quando si torna sull'app (es. dopo una telefonata), ricarichiamo i dati se è passato più di un minuto.
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && app.cliente && haModulo('lead') && Date.now() - app.ultimoAggiornamento > 60000 && !app.aperto) {
-      aggiornaLead(false);
-    }
+    if (document.visibilityState !== 'visible' || !app.cliente || app.aperto || app.apertoContenuto) return;
+    if (Date.now() - app.ultimoAggiornamento < 60000) return;
+    app.ultimoAggiornamento = Date.now();
+    if (haModulo('admin')) { aggiornaPannello(false); return; }
+    if (haModulo('lead')) aggiornaLead(false);
+    if (haModulo('approvazioni')) aggiornaContenuti(false);
   });
 
   avvio();
