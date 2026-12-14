@@ -142,6 +142,7 @@
   .stato.interessato { color: var(--s-interessato); background: var(--s-interessato-bg); }
   .stato.azienda { color: var(--s-azienda); background: var(--s-azienda-bg); }
   .stato.chiuso { color: var(--s-chiuso); background: var(--s-chiuso-bg); }
+  .stato.archivio { color: var(--s-chiuso); background: var(--s-chiuso-bg); }
 
   .vuoto { text-align: center; padding: 40px 20px; color: var(--tenue); }
   .vuoto strong { display: block; font-family: var(--titoli); color: var(--inchiostro); font-size: 16px; margin-bottom: 4px; }
@@ -378,25 +379,36 @@
   }
 
   /* Gruppi di stato: servono per colori, filtri e contatori. */
-  function gruppo(stato) {
-    var s = String(stato || '').trim().toLowerCase();
-    if (!s || s === 'da chiamare') return 'nuovo';
+  // Un lead senza stato conta come "nuovo" solo se è arrivato negli ultimi 30 giorni.
+  var GIORNI_NUOVI = 30;
+
+  function gruppo(l) {
+    var s = String(l.stato || '').trim().toLowerCase();
+    if (!s || s === 'da chiamare') {
+      var d = leggiData(l.data);
+      if (d && (Date.now() - d.getTime()) > GIORNI_NUOVI * 86400000) return 'archivio';
+      return 'nuovo';
+    }
     if (s === 'richiamare' || s === 'richiama lui' || s === 'mandata mail') return 'richiamare';
     if (s === 'appuntamento') return 'appuntamento';
     if (s === 'interessato') return 'interessato';
     if (s === 'in azienda') return 'azienda';
     return 'chiuso';
   }
-  function etichettaStato(stato) { return stato ? maiuscola(stato) : 'Nuovo'; }
+  function etichettaStato(l) {
+    if (gruppo(l) === 'archivio') return 'Non gestito';
+    return l.stato ? maiuscola(l.stato) : 'Nuovo';
+  }
 
   var FILTRI = [
-    { id: 'gestire', nome: 'Da gestire', test: function (l) { var g = gruppo(l.stato); return g === 'nuovo' || g === 'richiamare'; } },
-    { id: 'nuovo', nome: 'Nuovi', test: function (l) { return gruppo(l.stato) === 'nuovo'; } },
-    { id: 'richiamare', nome: 'Da richiamare', test: function (l) { return gruppo(l.stato) === 'richiamare'; } },
-    { id: 'appuntamento', nome: 'Appuntamenti', test: function (l) { return gruppo(l.stato) === 'appuntamento'; } },
-    { id: 'interessato', nome: 'Interessati', test: function (l) { return gruppo(l.stato) === 'interessato'; } },
-    { id: 'azienda', nome: 'In azienda', test: function (l) { return gruppo(l.stato) === 'azienda'; } },
-    { id: 'chiuso', nome: 'Chiusi', test: function (l) { return gruppo(l.stato) === 'chiuso'; } },
+    { id: 'gestire', nome: 'Da gestire', test: function (l) { var g = gruppo(l); return g === 'nuovo' || g === 'richiamare'; } },
+    { id: 'nuovo', nome: 'Nuovi', test: function (l) { return gruppo(l) === 'nuovo'; } },
+    { id: 'richiamare', nome: 'Da richiamare', test: function (l) { return gruppo(l) === 'richiamare'; } },
+    { id: 'appuntamento', nome: 'Appuntamenti', test: function (l) { return gruppo(l) === 'appuntamento'; } },
+    { id: 'interessato', nome: 'Interessati', test: function (l) { return gruppo(l) === 'interessato'; } },
+    { id: 'azienda', nome: 'In azienda', test: function (l) { return gruppo(l) === 'azienda'; } },
+    { id: 'chiuso', nome: 'Chiusi', test: function (l) { return gruppo(l) === 'chiuso'; } },
+    { id: 'archivio', nome: 'Vecchi non gestiti', test: function (l) { return gruppo(l) === 'archivio'; } },
     { id: 'tutti', nome: 'Tutti', test: function () { return true; } }
   ];
 
@@ -539,7 +551,7 @@
     aggiornaPallino();
   }
 
-  function conta(g) { return app.lead.filter(function (l) { return gruppo(l.stato) === g; }).length; }
+  function conta(g) { return app.lead.filter(function (l) { return gruppo(l) === g; }).length; }
 
   function aggiornaPallino() {
     var p = $('pallino-lead');
@@ -610,12 +622,12 @@
     var filtro = FILTRI.filter(function (f) { return f.id === app.filtro; })[0] || FILTRI[0];
     var lista = cercati.filter(filtro.test);
     $('lista-lead').innerHTML = lista.length ? lista.map(function (l) {
-      var g = gruppo(l.stato);
+      var g = gruppo(l);
       return '<button type="button" class="lead" data-riga="' + l.riga + '">' +
         '<span class="avatar">' + esc(iniziali(l.nome)) + '</span>' +
         '<span class="lead-testo"><span class="lead-nome">' + esc(l.nome || l.telefono) + '</span>' +
         '<span class="lead-info">' + esc(dataRelativa(l.data)) + (l.veicolo ? ' · ' + esc(l.veicolo) : '') + '</span></span>' +
-        '<span class="stato ' + g + '">' + esc(etichettaStato(l.stato)) + '</span></button>';
+        '<span class="stato ' + g + '">' + esc(etichettaStato(l)) + '</span></button>';
     }).join('') : '<div class="vuoto"><strong>Nessun lead qui</strong>' + (testo ? 'Prova a cercare in un altro modo.' : 'Quando ce ne saranno, li troverai in questa lista.') + '</div>';
   }
 
